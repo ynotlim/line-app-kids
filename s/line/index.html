@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LINEキッズ（仮称）— LINEで送る</title>
+<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;color:#1d2433;line-height:1.7}a{color:#138a4e;font-weight:700}</style>
+</head>
+<body>
+<p id="msg">LINEをひらいています…</p>
+<p><a id="go" href="../../">LINEキッズ（仮称）</a></p>
+<script src="../../assets/share-texts.js?v=20261130f"></script>
+<script>
+  (function () {
+    var en = /[?&]lang=en\b/.test(location.search);
+    var t = window.SHARE_TEXTS[en ? "en" : "ja"];
+    var e = encodeURIComponent;
+    var url = "https://social-plugins.line.me/lineit/share?url=" + e(t.url) + "&text=" + e(t.lineText);
+    var a = document.getElementById("go");
+    a.href = url; a.textContent = en ? "Send on LINE" : "LINEで送る";
+    document.getElementById("msg").textContent = en ? "Opening LINE…" : "LINEをひらいています…";
+    location.replace(url);
+  })();
+</script>
+</body>
+</html>
