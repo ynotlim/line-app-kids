@@ -142,3 +142,7 @@ footer p { margin: 0 0 8px; }
   footer { padding-bottom: 96px; }
 }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 2px; }
+
+.moment { margin: 0 0 24px; padding: 18px 22px; background: #fff; border: 1px solid var(--line); border-left: 4px solid #b4462f; border-radius: 0 var(--radius) var(--radius) 0; max-width: 760px; }
+.moment p { margin: 0; font-size: 16px; }
+.moment cite { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); font-style: normal; }
