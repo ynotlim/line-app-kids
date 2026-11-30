@@ -155,3 +155,4 @@ body.embed .demo-nav { display: none; }
 .check-row { cursor: pointer; }
 .check-row input { width: 20px; height: 20px; accent-color: var(--green); }
 body.embed .tour { display: none; }
+body.embed [data-act="tour"], body.embed [data-act="setupflow"] { display: none; }

@@ -20,7 +20,7 @@
       subFamily: "保護者が登録 · 通常のLINEを使っています", subGroup: "保護者が承認したグループ", subFriend: "保護者が承認した友だち",
       aboutTitle: "このアプリについて", aboutText: "LINEキッズには、広告・課金・動画・ショッピング・ニュース・オープンチャットはありません。メッセージの削除や送信取消もできません。",
       todayTitle: "今日の使い方", usedToday: "今日つかった時間", dailyLimit: "1日の上限（保護者が設定）",
-      helpTitle: "こまったときは", helpText: "いやなメッセージが来たら、トークを長おしして「おうちの人に知らせる」をえらんでね。", helpBtn: "おうちの人に知らせる",
+      helpTitle: "こまったときは", helpText: "いやなメッセージが来たら、トークの右上の「🚩 知らせる」をおしてね。おうちの人にそのトークだけが届きます。", helpBtn: "おうちの人に知らせる",
       qrTitle: "QRコードを見せる", qrText: "友だちに読み取ってもらうと、おたがいの保護者に承認のお知らせが届きます。",
       nameTitle: "名前で申請する", nameLabel: "友だちの名前", namePh: "例：そうた", defaultName: "そうた", requestBtn: "保護者に承認をリクエスト",
       addHeader: "友だち追加", stickerTray: "スタンプはすべて無料です", msgPh: "メッセージ", send: "送信", regularLine: "通常のLINE",
@@ -57,7 +57,7 @@
       subFamily: "Added by a parent · uses regular LINE", subGroup: "Group approved by a parent", subFriend: "Friend approved by a parent",
       aboutTitle: "About this app", aboutText: "LINE Kids has no ads, in-app purchases, videos, shopping, news or OpenChat. Messages can't be deleted or unsent.",
       todayTitle: "Today", usedToday: "Used today", dailyLimit: "Daily limit (set by a parent)",
-      helpTitle: "If something feels wrong", helpText: "If you get a mean message, press and hold the chat and choose \"Tell my parent\".", helpBtn: "Tell my parent",
+      helpTitle: "If something feels wrong", helpText: "If you get a mean message, tap \"🚩 Tell\" at the top right of the chat. Only that chat is shared with your parent.", helpBtn: "Tell my parent",
       qrTitle: "Show your QR code", qrText: "When a friend scans it, both families' parents get a request to approve.",
       nameTitle: "Ask by name", nameLabel: "Friend's name", namePh: "e.g. Sota", defaultName: "Sota", requestBtn: "Ask a parent to approve",
       addHeader: "Add a friend", stickerTray: "All stickers are free", msgPh: "Message", send: "Send", regularLine: "Regular LINE",
@@ -95,7 +95,7 @@
     timeTitle: "利用時間とおやすみ", next: "次へ", finish: "セットアップを完了",
     setupDone: "セットアップが完了しました。お子さまの端末でLINEキッズが使えます",
     harutoVia: "クラスでQRコードを交換（はるとくんの保護者も承認済み）", classVia: "担任の先生からの招待",
-    reportBtn: "知らせる", reportConfirm: "おうちの人に、このトークを知らせました",
+    reportBtn: "知らせる", groupSeen: "保護者も見られます", reportConfirm: "おうちの人に、このトークを知らせました",
     reportsLabel: "お子さまからのお知らせ", reportFrom: (n) => `「${n}」とのトークを共有しました`, reportOpen: "トークを見る",
     groupsLabel: "グループのトーク（見守り）", groupsNote: "大人数のグループは保護者も読めます。1対1のトークは見えません。", readOnly: "閲覧のみ・保護者は書き込めません",
     noDelete: "LINEキッズでは、メッセージの削除・送信取消はできません",
@@ -124,7 +124,7 @@
     timeTitle: "Usage time and bedtime", next: "Next", finish: "Finish setup",
     setupDone: "Setup finished. LINE Kids is ready on your child's device",
     harutoVia: "Swapped QR codes in class (Haruto's parent approved too)", classVia: "Invite from the class teacher",
-    reportBtn: "Tell", reportConfirm: "Your parent has been shown this chat",
+    reportBtn: "Tell", groupSeen: "Parents can see", reportConfirm: "Your parent has been shown this chat",
     reportsLabel: "Alerts from your child", reportFrom: (n) => `Shared the chat with "${n}"`, reportOpen: "View chat",
     groupsLabel: "Group chats (overview)", groupsNote: "Parents can read large group chats. One-to-one chats stay private.", readOnly: "Read only · parents can't post",
     noDelete: "Messages can't be deleted or unsent in LINE Kids",
@@ -452,6 +452,7 @@
       if (S.view && S.view.type === "chat") {
         const id = S.view.id, p = person(id); back = true; title = esc(p.name);
         right = p.regular ? `<span class="badge green">${T.regularLine}</span>`
+              : p.kind === "group" ? `<span class="badge">👀 ${T.groupSeen}</span>`
               : `<button class="icon-btn report" data-act="report">🚩 ${T.reportBtn}</button>`;
         body = `<div class="chat" id="chatBody">${chatHTML(id, false)}</div>`;
         composer = (S.showStamps ? `<div class="stamp-tray">${STAMPS.map((s) => `<button data-stamp="${s}">${s}</button>`).join("")}<p>${T.stickerTray}</p></div>` : "") +

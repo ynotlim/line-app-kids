@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LINEキッズ（仮称）モックアップ / LINE Kids mockup</title>
 <meta name="description" content="子ども専用・広告なし・保護者が管理できるメッセージアプリのコンセプトモックアップ。A concept mockup of an ad-free, parent-controlled messaging app for children.">
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=20261130c">
 </head>
 <body>
 <div class="stage" id="app">
   <p class="concept-tag"></p>
   <div class="demo-nav"><a class="home-link" id="homeLink" href="../">‹ ホームへ戻る</a><a class="lang-link" id="langLink" href="?lang=en">English</a></div>
   <div class="mode-switch" role="tablist">
-    <button data-mode="kid" class="on"></button>
-    <button data-mode="parent"></button>
+    <button data-mode="kid" class="on">👧 子どもの画面</button>
+    <button data-mode="parent">👩 保護者の画面</button>
   </div>
   <div class="phone"><div class="screen"></div></div>
   <section class="tour" hidden aria-live="polite"></section>
-  <span class="sim-label"></span>
+  <span class="sim-label">ためしてみる</span>
   <div class="sim">
-    <button data-act="tour" class="sim-main"></button>
-    <button data-act="setupflow"></button>
-    <button data-act="night"></button>
-    <button data-act="spend"></button>
-    <button data-act="reset"></button>
+    <button data-act="tour" class="sim-main">▶ ガイドツアーで体験</button>
+    <button data-act="setupflow">▶ セットアップから体験</button>
+    <button data-act="night">🌙 夜9時にする</button>
+    <button data-act="spend">⏰ 今日の時間を使い切る</button>
+    <button data-act="reset">↺ リセット</button>
   </div>
 </div>
 <script>
@@ -38,7 +38,7 @@
     if (en) document.title = "LINE Kids mockup (concept)";
   })();
 </script>
-<script src="../assets/app.js"></script>
-<script src="../assets/counter.js"></script>
+<script src="../assets/app.js?v=20261130c"></script>
+<script src="../assets/counter.js?v=20261130c"></script>
 </body>
 </html>
