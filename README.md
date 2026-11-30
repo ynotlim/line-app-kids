@@ -37,4 +37,4 @@ Settings → Pages → Build and deployment → Source: **Deploy from a branch**
 
 ## Petition link
 
-The petition is https://c.org/KrKYPyfkxR. It appears in the sign buttons and in `SHARE.url` on both `index.html` and `en/index.html`.
+The petition is https://www.change.org/line-kids-japan. It appears in the sign buttons and in `SHARE.url` on both `index.html` and `en/index.html`.
