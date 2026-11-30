@@ -2,7 +2,7 @@
    To turn it on, put your GoatCounter code here: the part before ".goatcounter.com".
    Leave it empty to keep counting off. */
 (function () {
-  var CODE = "";
+  var CODE = "linekidsjapan";
   if (!CODE) return;
   // Don't count local testing.
   if (location.hostname === "localhost" || location.protocol === "file:") return;
