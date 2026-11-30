@@ -153,3 +153,5 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green-dark); ou
 .share.share-top span { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 2px; }
 .share.share-top a, .share.share-top button { border-color: var(--line); background: #fff; color: var(--ink); font-size: 13px; padding: 7px 14px; }
 .share.share-top .share-line { border-color: var(--green); color: var(--green-dark); }
+
+footer .footer-quote { font-style: italic; font-size: 14px; color: var(--ink); line-height: 1.8; margin: 0 0 18px; padding-left: 12px; border-left: 3px solid var(--green); }
