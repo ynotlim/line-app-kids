@@ -1,22 +1,28 @@
-/* Share buttons for the petition. Reads window.SHARE = { url, text, copied }. */
+/* Share buttons for the petition.
+   Reads window.SHARE = { url, xText, lineText, copyText, copied }.
+   - X: posts xText as-is (it already holds the links; kept within 280).
+   - LINE: shares the petition url with lineText as the message.
+   - Copy: copies copyText (the full message with both links). */
 (function () {
   var S = window.SHARE || {};
-  var url = encodeURIComponent(S.url || location.href);
-  var text = encodeURIComponent(S.text || document.title);
+  var url = S.url || location.href;
+  var enc = encodeURIComponent;
   document.querySelectorAll(".share-line").forEach(function (a) {
-    a.href = "https://social-plugins.line.me/lineit/share?url=" + url + "&text=" + text;
+    a.href = "https://social-plugins.line.me/lineit/share?url=" + enc(url) + "&text=" + enc(S.lineText || "");
   });
   document.querySelectorAll(".share-x").forEach(function (a) {
-    a.href = "https://x.com/intent/post?text=" + text + "&url=" + url;
+    a.href = "https://x.com/intent/post?text=" + enc(S.xText || url);
   });
   document.querySelectorAll(".share-copy").forEach(function (b) {
     var label = b.textContent;
+    var text = S.copyText || url;
     b.addEventListener("click", function () {
       var done = function () { b.textContent = S.copied || "Copied"; setTimeout(function () { b.textContent = label; }, 2000); };
+      var fallback = function () { window.prompt("", text); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(S.url).then(done, function () { window.prompt("", S.url); });
+        navigator.clipboard.writeText(text).then(done, fallback);
       } else {
-        window.prompt("", S.url);
+        fallback();
       }
     });
   });

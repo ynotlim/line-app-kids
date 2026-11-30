@@ -148,3 +148,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green-dark); ou
 .moment cite { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); font-style: normal; }
 
 .hero .tagline { font-size: clamp(18px, 2.4vw, 22px); font-weight: 800; color: var(--green-dark); line-height: 1.6; margin: -4px 0 16px; text-wrap: balance; }
+
+.share.share-top { justify-content: flex-start; align-items: center; margin-top: 14px; }
+.share.share-top span { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 2px; }
+.share.share-top a, .share.share-top button { border-color: var(--line); background: #fff; color: var(--ink); font-size: 13px; padding: 7px 14px; }
+.share.share-top .share-line { border-color: var(--green); color: var(--green-dark); }
