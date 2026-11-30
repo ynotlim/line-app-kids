@@ -110,7 +110,9 @@ footer p { margin: 0 0 8px; }
 .stat-card p { margin: 8px 0 0; font-size: 14px; color: #c9cfdb; }
 .stat-card .src a { color: #9aa3b0; }
 
-.solution { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.solution { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.solution .card { display: flex; flex-direction: column; gap: 4px; }
+.solution .src { margin-top: auto; padding-top: 8px; }
 
 .asks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: a; }
 .asks li { counter-increment: a; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px 16px 64px; position: relative; font-weight: 700; }
