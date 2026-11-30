@@ -162,3 +162,7 @@ body.embed [data-act="tour"], body.embed [data-act="setupflow"] { display: none;
 .share-row a, .share-row button { font: inherit; font-size: 12px; font-weight: 700; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
 .share-row .share-line { border-color: var(--green); color: var(--green-dark); }
 body.embed .share-row { display: none; }
+.stage-row { border-bottom: 1px solid var(--line); }
+.stage-row.on { background: var(--green-soft); }
+.stage-dot { width: 22px; text-align: center; color: var(--green-dark); font-size: 16px; flex: none; }
+.stage-row .sub { white-space: normal; overflow: visible; line-height: 1.5; }

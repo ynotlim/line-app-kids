@@ -95,7 +95,13 @@
     timeTitle: "利用時間とおやすみ", next: "次へ", finish: "セットアップを完了",
     setupDone: "セットアップが完了しました。お子さまの端末でLINEキッズが使えます",
     harutoVia: "クラスでQRコードを交換（はるとくんの保護者も承認済み）", classVia: "担任の先生からの招待",
-    reportBtn: "知らせる", groupSeen: "保護者も見られます", reportConfirm: "おうちの人に、このトークを知らせました",
+    reportBtn: "知らせる", groupSeen: "保護者も見られます",
+    tabStage: "成長", stagesTitle: "成長に合わせた見守り", stagesLead: "お子さまの成長に合わせて、見守りの強さを選べます。",
+    stageNames: { elem: "小学生", jhs: "中学生", hs: "高校生", grad: "卒業" },
+    stageDesc: { elem: "友だち追加は保護者の承認制。グループのトークも見守れます。", jhs: "友だち追加は本人ができ、保護者にお知らせ。グループのトークは見えません。", hs: "安全な初期設定のまま本人が設定を選べます。保護者には利用時間と連絡先だけ。", grad: "友だちとトーク履歴を引き継いで、通常のLINEへ。" },
+    stageSet: (n) => `「${n}」の見守りにしました`, stageNow: "いまの見守り", stageCur: "選択中",
+    addedNotice: (n) => `「${n}」を友だちに追加しました（保護者にお知らせ）`, addedToast: "友だちに追加しました。保護者にお知らせが届きます",
+    noticesLabel: "お知らせ（中学生以上）", groupsHidden: "中学生以上は、グループのトークは保護者に見えません。", reportConfirm: "おうちの人に、このトークを知らせました",
     reportsLabel: "お子さまからのお知らせ", reportFrom: (n) => `「${n}」とのトークを共有しました`, reportOpen: "トークを見る",
     groupsLabel: "グループのトーク（見守り）", groupsNote: "大人数のグループは保護者も読めます。1対1のトークは見えません。", readOnly: "閲覧のみ・保護者は書き込めません",
     noDelete: "LINEキッズでは、メッセージの削除・送信取消はできません",
@@ -109,7 +115,7 @@
       ["子ども：いやなメッセージを知らせる", "はるとから、いやなメッセージが届きました。右上の「知らせる」を押すと、このトークだけが保護者に共有されます。"],
       ["保護者：お知らせを確認", "「見守り」タブにお子さまからのお知らせが届きました。「トークを見る」で内容を確認できます。"],
       ["子ども：おやすみモード", "夜9時になると休けい表示に。家族への連絡だけはできます。"],
-      ["保護者：通常のLINEへ移行", "大きくなったら、友だちとトーク履歴を引き継いで通常のLINEへ移れます。"],
+      ["保護者：成長に合わせて", "「成長」タブで、小学生・中学生・高校生と見守りの段階を選べます。最後は友だちとトーク履歴を引き継いで通常のLINEへ。"],
     ],
   });
   Object.assign(STR.en, {
@@ -124,7 +130,13 @@
     timeTitle: "Usage time and bedtime", next: "Next", finish: "Finish setup",
     setupDone: "Setup finished. LINE Kids is ready on your child's device",
     harutoVia: "Swapped QR codes in class (Haruto's parent approved too)", classVia: "Invite from the class teacher",
-    reportBtn: "Tell", groupSeen: "Parents can see", reportConfirm: "Your parent has been shown this chat",
+    reportBtn: "Tell", groupSeen: "Parents can see",
+    tabStage: "Stages", stagesTitle: "Oversight that grows with your child", stagesLead: "Choose how closely to look after your child as they grow.",
+    stageNames: { elem: "Elementary", jhs: "Junior high", hs: "High school", grad: "Graduation" },
+    stageDesc: { elem: "Parents approve new friends and can read group chats.", jhs: "Children add friends themselves and parents are notified. Group chats aren't visible.", hs: "Safe defaults, but the teen chooses settings. Parents see only time and contacts.", grad: "Move to regular LINE, keeping friends and chat history." },
+    stageSet: (n) => `Oversight set to "${n}"`, stageNow: "Current stage", stageCur: "Selected",
+    addedNotice: (n) => `"${n}" was added as a friend (parent notified)`, addedToast: "Friend added. Your parent has been notified",
+    noticesLabel: "Notifications (junior high and up)", groupsHidden: "From junior high, parents can't see group chats.", reportConfirm: "Your parent has been shown this chat",
     reportsLabel: "Alerts from your child", reportFrom: (n) => `Shared the chat with "${n}"`, reportOpen: "View chat",
     groupsLabel: "Group chats (overview)", groupsNote: "Parents can read large group chats. One-to-one chats stay private.", readOnly: "Read only · parents can't post",
     noDelete: "Messages can't be deleted or unsent in LINE Kids",
@@ -138,7 +150,7 @@
       ["Child: tell a parent", "Haruto sent an upsetting message. Tap \"Tell\" at the top right, and only this chat is shared with the parent."],
       ["Parent: see the alert", "The alert is in \"Overview\". Tap \"View chat\" to read it."],
       ["Child: bedtime", "At 9 pm the app rests. Only messages to family still work."],
-      ["Parent: move to regular LINE", "When your child is older, they move to regular LINE and keep their friends and chat history."],
+      ["Parent: grows with your child", "In \"Stages\", choose elementary, junior high or high school oversight. At the end, your child moves to regular LINE with friends and chat history."],
     ],
   });
   const T = STR[LANG];
@@ -197,7 +209,7 @@
     return {
       mode: "kid", kidTab: "talk", parentTab: "requests", view: null, pview: null, showStamps: false,
       friends: [], chats: {}, unread: {}, requests: [], pendingMine: [], log: [], reports: [],
-      limitMin: 60, usedMin: 35, bedStart: 21, bedEnd: 7, bedtimeOn: true, night: false, graduated: false, seq: 0,
+      limitMin: 60, usedMin: 35, bedStart: 21, bedEnd: 7, bedtimeOn: true, night: false, graduated: false, seq: 0, stage: "elem", notices: [],
       setup: { done: true, step: 0, name: N.child, grade: 3, linked: false, family: { papa: true, baba: true } },
     };
   }
@@ -327,7 +339,8 @@
   }
 
   function kidSettings() {
-    return `<div class="card"><h3>${T.aboutTitle}</h3><p>${T.aboutText}</p></div>
+    return `<div class="card"><h3>${T.stageNow}：${T.stageNames[S.stage]}</h3><p>${T.stageDesc[S.stage]}</p></div>
+      <div class="card"><h3>${T.aboutTitle}</h3><p>${T.aboutText}</p></div>
       <div class="card"><h3>${T.todayTitle}</h3>
         <div class="stat-grid"><div class="stat"><b>${S.usedMin}${T.min}</b><span>${T.usedToday}</span></div>
         <div class="stat"><b>${S.limitMin}${T.min}</b><span>${T.dailyLimit}</span></div></div></div>
@@ -425,16 +438,19 @@
       <div class="card"><h3>${T.watchTitle}</h3><div class="stat-grid">
         <div class="stat"><b>${S.usedMin}${T.min}</b><span>${T.watchUsed(S.limitMin)}</span></div>
         <div class="stat"><b>${S.friends.length}</b><span>${T.watchConn}</span></div></div></div>
-      ${groups ? `<div class="section-label">${T.groupsLabel}</div>${groups}<p class="note">${T.groupsNote}</p>` : ""}
+      ${S.stage === "elem" ? (groups ? `<div class="section-label">${T.groupsLabel}</div>${groups}<p class="note">${T.groupsNote}</p>` : "") : `<p class="note" style="padding-top:10px">${T.groupsHidden}</p>`}
+      ${S.notices.length ? `<div class="section-label">${T.noticesLabel}</div>` + S.notices.slice().reverse().map((n) => `<div class="row"><div class="main"><div class="sub">${esc(n)}</div></div></div>`).join("") : ""}
       <div class="card"><h3>${T.privacyTitle}</h3><p>${T.privacyText}</p></div>
       <div class="section-label">${T.connLabel}</div>${friends}`;
   }
 
   function parentGraduate() {
-    if (S.graduated) return `<div class="card" style="text-align:center"><div style="font-size:48px">🎓</div><h3>${T.gradDoneTitle}</h3>
-        <p>${T.gradDoneText}</p><button class="btn ghost full" data-act="ungrad">${T.undo}</button></div>`;
-    return `<div class="card"><h3>${T.gradTitle}</h3><p>${T.gradText}</p>
-        <button class="btn primary full" data-act="grad">${T.gradBtn}</button></div>`;
+    const card = (k) => `<button class="row stage-row ${S.stage === k ? "on" : ""}" data-stage="${k}">
+        <div class="stage-dot">${S.stage === k ? "●" : "○"}</div>
+        <div class="main"><div class="name">${T.stageNames[k]} ${S.stage === k ? `<span class="badge green">${T.stageCur}</span>` : ""}</div><div class="sub">${T.stageDesc[k]}</div></div></button>`;
+    const done = S.stage === "grad" ? `<div class="card" style="text-align:center"><div style="font-size:44px">🎓</div><h3>${T.gradDoneTitle}</h3><p>${T.gradDoneText}</p></div>` : "";
+    return `<div class="card"><h3>${T.stagesTitle}</h3><p>${T.stagesLead}</p></div>
+      ${["elem", "jhs", "hs", "grad"].map(card).join("")}${done}`;
   }
 
   // ---------- layout ----------
@@ -483,7 +499,7 @@
       title = T.parentTitle;
       body = { requests: parentRequests, time: parentTime, watch: parentWatch, grad: parentGraduate }[S.parentTab]();
       const n = S.requests.length, a = S.reports.filter((r) => !r.seen).length;
-      tabs = tabbar([["requests", "✅", T.tabApprove + (n ? ` (${n})` : "")], ["time", "⏱️", T.tabTime], ["watch", "👀", T.tabWatch + (a ? ` (${a})` : "")], ["grad", "🎓", T.tabGrad]], S.parentTab, "ptab");
+      tabs = tabbar([["requests", "✅", T.tabApprove + (n ? ` (${n})` : "")], ["time", "⏱️", T.tabTime], ["watch", "👀", T.tabWatch + (a ? ` (${a})` : "")], ["grad", "🌱", T.tabStage]], S.parentTab, "ptab");
     }
 
     root.querySelector(".screen").innerHTML = `
@@ -582,6 +598,13 @@
     if (d.open) { openChat(d.open); return; }
     if (d.pview) { S.pview = d.pview; S.reports.forEach((r) => { if (r.id === d.pview) r.seen = true; }); render(); return; }
     if (d.go === "add") { S.view = { type: "add" }; render(); return; }
+    if (d.stage) {
+      S.stage = d.stage; S.graduated = d.stage === "grad";
+      if (d.stage === "elem") { S.limitMin = 60; S.bedtimeOn = true; S.bedStart = 21; }
+      if (d.stage === "jhs") { S.limitMin = 120; S.bedtimeOn = true; S.bedStart = 22; }
+      if (d.stage === "hs") { S.limitMin = 180; S.bedtimeOn = false; }
+      render(); toast(T.stageSet(T.stageNames[d.stage])); return;
+    }
     if (d.stamp) { S.showStamps = false; send({ from: "me", stamp: d.stamp }); return; }
     if (d.approve || d.deny) {
       const id = d.approve || d.deny;
@@ -614,9 +637,17 @@
         const inp = root.querySelector("#addName");
         const name = (inp.value || "").trim() || T.defaultName;
         const r = { id: "k" + Date.now(), kind: "friend", name, emoji: "🧒", color: "#e8f4ff", via: T.reqVia };
-        S.requests.push(r); S.pendingMine.push(r);
-        S.view = null; S.kidTab = "friends"; render();
-        toast(T.requested);
+        if (S.stage === "elem") {
+          S.requests.push(r); S.pendingMine.push(r);
+          S.view = null; S.kidTab = "friends"; render(); toast(T.requested);
+        } else {
+          const key = "p_" + r.id;
+          PEOPLE[key] = { name: r.name, emoji: r.emoji, color: r.color, kind: "classmate", regular: false };
+          REPLIES[key] = T.replyFriendNew;
+          S.chats[key] = [{ from: "them", text: T.welcomeFriend }];
+          addFriend(key); S.notices.push(T.addedNotice(r.name));
+          S.view = null; S.kidTab = "friends"; render(); toast(T.addedToast);
+        }
         break;
       }
       case "report": {
