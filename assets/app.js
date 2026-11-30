@@ -81,17 +81,72 @@
       replyGroupNew: ["(Coach) Nice to have you", "(Coach) Saturday, meet at 9"], replyFriendNew: ["Hi!", "Want to play?"],
     },
   };
+
+  // ---------- strings added for the full journey (setup, reports, group view, tour) ----------
+  Object.assign(STR.ja, {
+    simSetup: "▶ セットアップから体験",
+    setupKidTitle: "まだ準備中です", setupKidText: "おうちの人のLINEで「LINEキッズ」のセットアップをしてもらってね。",
+    setupTitle: "LINEキッズをはじめる",
+    setupWelcome: "お子さま専用のLINEを、あなたのLINEから見守ります。新しいアカウントは要りません。", setupStart: "はじめる",
+    setupStep: (n) => `ステップ ${n} / 4`,
+    profTitle: "お子さまのプロフィール", profName: "名前（ニックネーム可）", profGrade: "学年", gradeOpt: (g) => `小学${g}年生`, profNote: "電話番号やメールアドレスは不要です。",
+    linkTitle: "お子さまの端末とつなぐ", linkText: "お子さまの端末でLINEキッズをひらき、このQRコードを読み取ります。", linkBtn: "📱 お子さまの端末で読み取る（デモ）", linked: "つながりました ✅",
+    famTitle: "家族を登録する", famText: "あなたのLINEの友だちから選びます。家族は通常のLINEのまま、お子さまとトークできます。", famYou: "（あなた）",
+    timeTitle: "利用時間とおやすみ", next: "次へ", finish: "セットアップを完了",
+    setupDone: "セットアップが完了しました。お子さまの端末でLINEキッズが使えます",
+    harutoVia: "クラスでQRコードを交換（はるとくんの保護者も承認済み）", classVia: "担任の先生からの招待",
+    reportBtn: "知らせる", reportConfirm: "おうちの人に、このトークを知らせました",
+    reportsLabel: "お子さまからのお知らせ", reportFrom: (n) => `「${n}」とのトークを共有しました`, reportOpen: "トークを見る",
+    groupsLabel: "グループのトーク（見守り）", groupsNote: "大人数のグループは保護者も読めます。1対1のトークは見えません。", readOnly: "閲覧のみ・保護者は書き込めません",
+    noDelete: "LINEキッズでは、メッセージの削除・送信取消はできません",
+    meanMsg: "なんで返事しないの？みんなに言いふらすからな",
+    tourTitle: "ガイドツアー", tourPrev: "‹ 前へ", tourNext: "次へ ›", tourStart: "▶ ガイドツアーで体験", tourEnd: "ツアーを終える",
+    tour: [
+      ["保護者：セットアップ", "保護者のLINEから、プロフィール・端末のQR連携・家族・利用時間を設定します。画面の「次へ」で進めてください。"],
+      ["保護者：リクエストを承認", "クラスの友だちと学級グループからリクエストが届きました。相手を確認して「承認する」を押してください。"],
+      ["子ども：トークする", "承認された友だちとトークできます。メッセージやスタンプを送ってみましょう。自分のメッセージをタップすると、削除できないことがわかります。"],
+      ["保護者：グループを見守る", "「見守り」タブで学級グループのトークを読めます（閲覧のみ）。1対1のトークは見えません。"],
+      ["子ども：いやなメッセージを知らせる", "はるとから、いやなメッセージが届きました。右上の「知らせる」を押すと、このトークだけが保護者に共有されます。"],
+      ["保護者：お知らせを確認", "「見守り」タブにお子さまからのお知らせが届きました。「トークを見る」で内容を確認できます。"],
+      ["子ども：おやすみモード", "夜9時になると休けい表示に。家族への連絡だけはできます。"],
+      ["保護者：通常のLINEへ移行", "大きくなったら、友だちとトーク履歴を引き継いで通常のLINEへ移れます。"],
+    ],
+  });
+  Object.assign(STR.en, {
+    simSetup: "▶ Start from setup",
+    setupKidTitle: "Not set up yet", setupKidText: "Ask your parent to set up LINE Kids from their LINE.",
+    setupTitle: "Set up LINE Kids",
+    setupWelcome: "Look after your child's own LINE from your LINE. No new account needed.", setupStart: "Start",
+    setupStep: (n) => `Step ${n} of 4`,
+    profTitle: "Your child's profile", profName: "Name (a nickname is fine)", profGrade: "School year", gradeOpt: (g) => `Grade ${g}`, profNote: "No phone number or email address needed.",
+    linkTitle: "Link your child's device", linkText: "Open LINE Kids on your child's device and scan this QR code.", linkBtn: "📱 Scan on the child's device (demo)", linked: "Linked ✅",
+    famTitle: "Add family", famText: "Pick from your LINE friends. Family keep using regular LINE and can chat with your child.", famYou: "(you)",
+    timeTitle: "Usage time and bedtime", next: "Next", finish: "Finish setup",
+    setupDone: "Setup finished. LINE Kids is ready on your child's device",
+    harutoVia: "Swapped QR codes in class (Haruto's parent approved too)", classVia: "Invite from the class teacher",
+    reportBtn: "Tell", reportConfirm: "Your parent has been shown this chat",
+    reportsLabel: "Alerts from your child", reportFrom: (n) => `Shared the chat with "${n}"`, reportOpen: "View chat",
+    groupsLabel: "Group chats (overview)", groupsNote: "Parents can read large group chats. One-to-one chats stay private.", readOnly: "Read only · parents can't post",
+    noDelete: "Messages can't be deleted or unsent in LINE Kids",
+    meanMsg: "Why aren't you answering? I'm telling everyone",
+    tourTitle: "Guided tour", tourPrev: "‹ Back", tourNext: "Next ›", tourStart: "▶ Take the guided tour", tourEnd: "End tour",
+    tour: [
+      ["Parent: setup", "From the parent's LINE, set the profile, link the device by QR code, add family and set time limits. Use \"Next\" on the screen."],
+      ["Parent: approve requests", "A classmate and the class group have sent requests. Check who they are and tap \"Approve\"."],
+      ["Child: chat", "Now your child can chat with approved friends. Send a message or a sticker. Tap your own message to see that it can't be deleted."],
+      ["Parent: look in on the group", "In \"Overview\", parents can read the class group chat (read only). One-to-one chats stay private."],
+      ["Child: tell a parent", "Haruto sent an upsetting message. Tap \"Tell\" at the top right, and only this chat is shared with the parent."],
+      ["Parent: see the alert", "The alert is in \"Overview\". Tap \"View chat\" to read it."],
+      ["Child: bedtime", "At 9 pm the app rests. Only messages to family still work."],
+      ["Parent: move to regular LINE", "When your child is older, they move to regular LINE and keep their friends and chat history."],
+    ],
+  });
   const T = STR[LANG];
 
-  const PEOPLE_BY_LANG = {
-    ja: {
-      mama: "ママ", papa: "パパ", baba: "おばあちゃん", haruto: "はると", class3: "3年2組 なかよし", soccer: "サッカークラブ 連絡用", soccerVia: "コーチからの招待",
-    },
-    en: {
-      mama: "Mom", papa: "Dad", baba: "Grandma", haruto: "Haruto", class3: "Class 3-2", soccer: "Soccer club", soccerVia: "Invite from the coach",
-    },
-  };
-  const N = PEOPLE_BY_LANG[LANG];
+  const N = {
+    ja: { mama: "ママ", papa: "パパ", baba: "おばあちゃん", haruto: "はると", class3: "3年2組 なかよし", soccer: "サッカークラブ 連絡用", soccerVia: "コーチからの招待", child: "はな" },
+    en: { mama: "Mom", papa: "Dad", baba: "Grandma", haruto: "Haruto", class3: "Class 3-2", soccer: "Soccer club", soccerVia: "Invite from the coach", child: "Hana" },
+  }[LANG];
 
   const PEOPLE = {
     mama:   { name: N.mama,   emoji: "👩", color: "#ffe3ec", kind: "family",    regular: true },
@@ -104,11 +159,11 @@
   const CHATS = {
     ja: {
       mama: ["学校おわったら連絡してね"], papa: ["今日のサッカーがんばれ！"], baba: ["誕生日おめでとう🎂 プレゼント届いたかな？"],
-      haruto: ["あしたのじゅぎょう、なんだっけ"], class3: ["(さくら) あしたは遠足だよ！"],
+      haruto: ["あしたのじゅぎょう、なんだっけ"], class3: ["(さくら) あしたは遠足だよ！", "(けんた) おやつは300円までね", "(先生) 雨なら体育館です"],
     },
     en: {
       mama: ["Message me when school's out"], papa: ["Good luck at soccer today!"], baba: ["Happy birthday 🎂 Did the present arrive?"],
-      haruto: ["What's the first class tomorrow?"], class3: ["(Sakura) Field trip tomorrow!"],
+      haruto: ["What's the first class tomorrow?"], class3: ["(Sakura) Field trip tomorrow!", "(Kenta) Snacks up to 300 yen", "(Teacher) Gym if it rains"],
     },
   }[LANG];
 
@@ -131,24 +186,41 @@
 
   const STAMPS = ["😆", "👍", "🙏", "🎉", "😴", "🍙", "⚽", "❤️"];
 
-  function freshState() {
-    const chats = {};
-    Object.keys(CHATS).forEach((k) => { chats[k] = CHATS[k].map((t) => ({ from: "them", text: t })); });
-    chats.baba.push({ from: "me", stamp: "🎉" });
-    chats.class3.unshift({ from: "sys", text: T.groupSys });
+  function seedChat(id) {
+    const c = (CHATS[id] || []).map((t) => ({ from: "them", text: t }));
+    if (id === "baba") c.push({ from: "me", stamp: "🎉" });
+    if (PEOPLE[id] && PEOPLE[id].kind === "group") c.unshift({ from: "sys", text: T.groupSys });
+    return c;
+  }
+
+  function baseState() {
     return {
-      mode: "kid", kidTab: "talk", parentTab: "requests", view: null, showStamps: false,
-      friends: ["mama", "papa", "baba", "haruto", "class3"],
-      chats,
-      unread: { mama: 1, papa: 0, baba: 0, haruto: 1, class3: 2 },
-      requests: [{ id: "r1", kind: "group", name: N.soccer, emoji: "⚽", color: "#e3f7ec", via: N.soccerVia }],
-      pendingMine: [], log: [],
-      limitMin: 60, usedMin: 35, bedStart: 21, bedEnd: 7, bedtimeOn: true,
-      night: false, graduated: false, seq: 0,
+      mode: "kid", kidTab: "talk", parentTab: "requests", view: null, pview: null, showStamps: false,
+      friends: [], chats: {}, unread: {}, requests: [], pendingMine: [], log: [], reports: [],
+      limitMin: 60, usedMin: 35, bedStart: 21, bedEnd: 7, bedtimeOn: true, night: false, graduated: false, seq: 0,
+      setup: { done: true, step: 0, name: N.child, grade: 3, linked: false, family: { papa: true, baba: true } },
     };
   }
 
-  let S = freshState();
+  // Ready-to-use state (what the site embeds).
+  function readyState() {
+    const s = baseState();
+    s.friends = ["mama", "papa", "baba", "haruto", "class3"];
+    s.friends.forEach((id) => { s.chats[id] = seedChat(id); });
+    s.unread = { mama: 1, papa: 0, baba: 0, haruto: 1, class3: 2 };
+    s.requests = [{ id: "r1", kind: "group", name: N.soccer, emoji: "⚽", color: "#e3f7ec", via: N.soccerVia }];
+    return s;
+  }
+
+  // Before setup: nothing linked yet.
+  function setupState() {
+    const s = baseState();
+    s.setup.done = false; s.mode = "parent"; s.usedMin = 0;
+    return s;
+  }
+
+  let S = readyState();
+  let tourStep = -1;
   const root = document.getElementById("app");
   let toastTimer = null;
 
@@ -164,7 +236,7 @@
     if (!t) { t = document.createElement("div"); t.className = "toast"; root.querySelector(".screen").appendChild(t); }
     t.textContent = msg;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t && t.remove(), 2400);
+    toastTimer = setTimeout(() => t && t.remove(), 2600);
   }
 
   function lastLine(id) {
@@ -176,7 +248,14 @@
 
   function avatar(p) { return `<div class="avatar" style="background:${p.color}">${p.emoji}</div>`; }
 
-  // ---------- static chrome (captions and buttons outside the phone) ----------
+  function addFriend(id) {
+    if (S.friends.includes(id)) return;
+    S.friends.push(id);
+    if (!S.chats[id]) S.chats[id] = seedChat(id);
+    S.unread[id] = (S.chats[id].filter((m) => m.from === "them").length) || 0;
+  }
+
+  // ---------- static chrome ----------
   function renderChrome() {
     document.documentElement.lang = LANG;
     const set = (sel, html) => { const el = root.querySelector(sel); if (el) el.innerHTML = html; };
@@ -187,7 +266,21 @@
     set('[data-act="night"]', T.simNight);
     set('[data-act="spend"]', T.simSpend);
     set('[data-act="reset"]', T.simReset);
+    set('[data-act="setupflow"]', T.simSetup);
+    set('[data-act="tour"]', T.tourStart);
     const ms = root.querySelector(".mode-switch"); if (ms) ms.setAttribute("aria-label", T.modeAria);
+  }
+
+  function renderTour() {
+    const box = root.querySelector(".tour");
+    if (!box) return;
+    if (tourStep < 0) { box.hidden = true; return; }
+    const [title, text] = T.tour[tourStep];
+    box.hidden = false;
+    box.innerHTML = `<div class="tour-head"><span>${T.tourTitle} · ${tourStep + 1}/${T.tour.length}</span><button data-act="tourend">${T.tourEnd}</button></div>
+      <h3>${esc(title)}</h3><p>${esc(text)}</p>
+      <div class="tour-nav"><button data-act="tourprev" ${tourStep === 0 ? "disabled" : ""}>${T.tourPrev}</button>
+      <button class="primary" data-act="tournext" ${tourStep === T.tour.length - 1 ? "disabled" : ""}>${T.tourNext}</button></div>`;
   }
 
   // ---------- kid screens ----------
@@ -198,6 +291,10 @@
       <span>⏱️ ${T.remaining} <b>${left}${T.min}</b></span>
       <div class="bar"><i style="width:${pct}%"></i></div>
       <span>${S.bedtimeOn ? "🌙 " + pad(S.bedStart) : ""}</span></div>`;
+  }
+
+  function kidNotReady() {
+    return `<div class="card" style="text-align:center;margin-top:40px"><div style="font-size:52px">🔗</div><h3>${T.setupKidTitle}</h3><p>${T.setupKidText}</p></div>`;
   }
 
   function kidTalk() {
@@ -226,7 +323,7 @@
         <button class="btn primary full" data-go="add">${T.addBtn}</button></div>
       ${pend ? `<div class="section-label">${T.pendingLabel}</div>${pend}` : ""}
       <div class="section-label">${T.familyLabel}</div>${fam.map(row).join("")}
-      <div class="section-label">${T.othersLabel}</div>${oth.map(row).join("")}`;
+      ${oth.length ? `<div class="section-label">${T.othersLabel}</div>${oth.map(row).join("")}` : ""}`;
   }
 
   function kidSettings() {
@@ -234,8 +331,7 @@
       <div class="card"><h3>${T.todayTitle}</h3>
         <div class="stat-grid"><div class="stat"><b>${S.usedMin}${T.min}</b><span>${T.usedToday}</span></div>
         <div class="stat"><b>${S.limitMin}${T.min}</b><span>${T.dailyLimit}</span></div></div></div>
-      <div class="card"><h3>${T.helpTitle}</h3><p>${T.helpText}</p>
-        <button class="btn ghost full" data-act="report">${T.helpBtn}</button></div>`;
+      <div class="card"><h3>${T.helpTitle}</h3><p>${T.helpText}</p></div>`;
   }
 
   function kidAdd() {
@@ -245,15 +341,46 @@
         <button class="btn primary full" data-act="request">${T.requestBtn}</button></div>`;
   }
 
-  function kidChat(id) {
-    return (S.chats[id] || []).map((m) => {
+  function chatHTML(id, readOnly) {
+    return (S.chats[id] || []).map((m, i) => {
       if (m.from === "sys") return `<div class="sys">${esc(m.text)}</div>`;
-      if (m.stamp) return `<div class="msg stamp ${m.from}">${m.stamp}</div>`;
-      return `<div class="msg ${m.from}">${esc(m.text)}</div>`;
+      const tap = !readOnly && m.from === "me" ? ` data-mine="${i}"` : "";
+      if (m.stamp) return `<div class="msg stamp ${m.from}"${tap}>${m.stamp}</div>`;
+      return `<div class="msg ${m.from}${m.mean ? " mean" : ""}"${tap}>${esc(m.text)}</div>`;
     }).join("");
   }
 
   // ---------- parent screens ----------
+  function parentSetup() {
+    const st = S.setup;
+    const head = st.step > 0 ? `<div class="section-label">${T.setupStep(st.step)}</div>` : "";
+    if (st.step === 0) return `<div class="card" style="text-align:center;margin-top:24px"><div style="font-size:52px">💬</div><h3>${T.setupTitle}</h3><p>${T.setupWelcome}</p>
+      <button class="btn primary full" data-act="setupnext">${T.setupStart}</button></div>`;
+    if (st.step === 1) {
+      let opts = ""; for (let g = 1; g <= 6; g++) opts += `<option value="${g}" ${g === st.grade ? "selected" : ""}>${T.gradeOpt(g)}</option>`;
+      return `${head}<div class="card"><h3>${T.profTitle}</h3>
+        <label class="field">${T.profName}<input type="text" id="childName" maxlength="12" value="${esc(st.name)}"></label>
+        <label class="field">${T.profGrade}<select id="childGrade">${opts}</select></label><p>${T.profNote}</p>
+        <button class="btn primary full" data-act="setupnext">${T.next}</button></div>`;
+    }
+    if (st.step === 2) return `${head}<div class="card" style="text-align:center"><h3>${T.linkTitle}</h3><p>${T.linkText}</p><div class="qr" aria-hidden="true"></div>
+      ${st.linked ? `<p style="color:var(--green-dark);font-weight:700">${T.linked}</p><button class="btn primary full" data-act="setupnext">${T.next}</button>`
+                  : `<button class="btn primary full" data-act="link">${T.linkBtn}</button>`}</div>`;
+    if (st.step === 3) {
+      const row = (id, you) => { const p = person(id); return `<label class="row check-row">${avatar(p)}<div class="main"><div class="name">${esc(p.name)} ${you ? `<span class="badge">${T.famYou}</span>` : ""}</div><div class="sub">${T.regularLine}</div></div>
+        <input type="checkbox" ${you ? "checked disabled" : `data-fam="${id}" ${st.family[id] ? "checked" : ""}`}></label>`; };
+      return `${head}<div class="card"><h3>${T.famTitle}</h3><p>${T.famText}</p></div>${row("mama", true)}${row("papa")}${row("baba")}
+        <div style="padding:10px 14px"><button class="btn primary full" data-act="setupnext">${T.next}</button></div>`;
+    }
+    return `${head}<div class="card"><h3>${T.timeTitle}</h3>
+        <label class="field">${T.limitLabel} <output id="limitOut">${S.limitMin}${T.min}</output>
+          <input type="range" id="limit" min="15" max="180" step="15" value="${S.limitMin}"></label>
+        <div class="time-pair"><select id="bedStart" aria-label="${T.bedStartAria}">${hourOptions(S.bedStart)}</select><span>–</span>
+          <select id="bedEnd" aria-label="${T.bedEndAria}">${hourOptions(S.bedEnd)}</select></div>
+        <p style="margin-top:10px">${T.bedNote}</p>
+        <button class="btn primary full" data-act="setupdone">${T.finish}</button></div>`;
+  }
+
   function parentLog() {
     if (!S.log.length) return "";
     return `<div class="section-label">${T.logLabel}</div>` + S.log.slice().reverse().map((l) => `<div class="row"><div class="main"><div class="sub">${esc(l)}</div></div></div>`).join("");
@@ -288,10 +415,17 @@
   }
 
   function parentWatch() {
+    const reports = S.reports.slice().reverse().map((r) => { const p = person(r.id); return `<div class="card alert">
+        <div class="row" style="padding:0 0 8px">${avatar(p)}<div class="main"><div class="name">${T.reportFrom(esc(p.name))}</div><div class="sub">${esc(r.preview)}</div></div></div>
+        <button class="btn primary full" data-pview="${r.id}">${T.reportOpen}</button></div>`; }).join("");
+    const groups = S.friends.filter((id) => person(id).kind === "group").map((id) => { const p = person(id);
+      return `<button class="row" data-pview="${id}">${avatar(p)}<div class="main"><div class="name">${esc(p.name)} <span class="badge">${T.members(p.members)}</span></div><div class="sub">${esc(lastLine(id))}</div></div><span class="badge green">›</span></button>`; }).join("");
     const friends = S.friends.map((id) => { const p = person(id); return `<div class="row">${avatar(p)}<div class="main"><div class="name">${esc(p.name)}</div><div class="sub">${p.kind === "family" ? T.kindFamily : p.kind === "group" ? T.kindGroup : T.kindFriend}</div></div></div>`; }).join("");
-    return `<div class="card"><h3>${T.watchTitle}</h3><div class="stat-grid">
+    return `${reports ? `<div class="section-label">${T.reportsLabel}</div>${reports}` : ""}
+      <div class="card"><h3>${T.watchTitle}</h3><div class="stat-grid">
         <div class="stat"><b>${S.usedMin}${T.min}</b><span>${T.watchUsed(S.limitMin)}</span></div>
         <div class="stat"><b>${S.friends.length}</b><span>${T.watchConn}</span></div></div></div>
+      ${groups ? `<div class="section-label">${T.groupsLabel}</div>${groups}<p class="note">${T.groupsNote}</p>` : ""}
       <div class="card"><h3>${T.privacyTitle}</h3><p>${T.privacyText}</p></div>
       <div class="section-label">${T.connLabel}</div>${friends}`;
   }
@@ -312,11 +446,14 @@
     const kid = S.mode === "kid";
     let title = "", back = false, body = "", tabs = "", composer = "", right = "", overlay = "";
 
-    if (kid) {
+    if (kid && !S.setup.done) {
+      title = T.appPill; body = kidNotReady();
+    } else if (kid) {
       if (S.view && S.view.type === "chat") {
-        const p = person(S.view.id); back = true; title = esc(p.name);
-        right = p.regular ? `<span class="badge green">${T.regularLine}</span>` : "";
-        body = `<div class="chat" id="chatBody">${kidChat(S.view.id)}</div>`;
+        const id = S.view.id, p = person(id); back = true; title = esc(p.name);
+        right = p.regular ? `<span class="badge green">${T.regularLine}</span>`
+              : `<button class="icon-btn report" data-act="report">🚩 ${T.reportBtn}</button>`;
+        body = `<div class="chat" id="chatBody">${chatHTML(id, false)}</div>`;
         composer = (S.showStamps ? `<div class="stamp-tray">${STAMPS.map((s) => `<button data-stamp="${s}">${s}</button>`).join("")}<p>${T.stickerTray}</p></div>` : "") +
           `<form class="composer" id="composer"><button type="button" class="stamp-btn" data-act="stamps" aria-label="${T.sticker}">😊</button>
            <input id="msgIn" autocomplete="off" placeholder="${T.msgPh}" maxlength="200"><button class="send" type="submit">${T.send}</button></form>`;
@@ -335,11 +472,17 @@
         overlay = `<div class="overlay timesup"><div class="big">⏰</div><h2>${T.upTitle}</h2>
           <p>${T.upText(S.limitMin)}</p><button class="btn primary" data-open="mama">${T.contactMom}</button></div>`;
       }
+    } else if (!S.setup.done) {
+      title = T.setupTitle; back = S.setup.step > 0; body = parentSetup();
+    } else if (S.pview) {
+      const p = person(S.pview); back = true; title = esc(p.name);
+      right = `<span class="badge">👀</span>`;
+      body = `<div class="readonly">${T.readOnly}</div><div class="chat" id="chatBody">${chatHTML(S.pview, true)}</div>`;
     } else {
       title = T.parentTitle;
       body = { requests: parentRequests, time: parentTime, watch: parentWatch, grad: parentGraduate }[S.parentTab]();
-      const n = S.requests.length;
-      tabs = tabbar([["requests", "✅", T.tabApprove + (n ? ` (${n})` : "")], ["time", "⏱️", T.tabTime], ["watch", "👀", T.tabWatch], ["grad", "🎓", T.tabGrad]], S.parentTab, "ptab");
+      const n = S.requests.length, a = S.reports.filter((r) => !r.seen).length;
+      tabs = tabbar([["requests", "✅", T.tabApprove + (n ? ` (${n})` : "")], ["time", "⏱️", T.tabTime], ["watch", "👀", T.tabWatch + (a ? ` (${a})` : "")], ["grad", "🎓", T.tabGrad]], S.parentTab, "ptab");
     }
 
     root.querySelector(".screen").innerHTML = `
@@ -350,10 +493,11 @@
     root.querySelectorAll(".mode-switch button").forEach((b) => b.classList.toggle("on", b.dataset.mode === S.mode));
     const cb = root.querySelector("#chatBody");
     if (cb) cb.parentElement.scrollTop = cb.parentElement.scrollHeight;
-    bindParentInputs();
+    bindInputs();
+    renderTour();
   }
 
-  function bindParentInputs() {
+  function bindInputs() {
     const lim = root.querySelector("#limit");
     if (lim) lim.oninput = () => { S.limitMin = +lim.value; root.querySelector("#limitOut").textContent = S.limitMin + T.min; };
     const on = root.querySelector("#bedOn");
@@ -361,6 +505,9 @@
     const bs = root.querySelector("#bedStart"), be = root.querySelector("#bedEnd");
     if (bs) bs.onchange = () => { S.bedStart = +bs.value; toast(T.bedStartSet(pad(S.bedStart))); };
     if (be) be.onchange = () => { S.bedEnd = +be.value; toast(T.bedEndSet(pad(S.bedEnd))); };
+    const cn = root.querySelector("#childName"); if (cn) cn.oninput = () => { S.setup.name = cn.value; };
+    const cg = root.querySelector("#childGrade"); if (cg) cg.onchange = () => { S.setup.grade = +cg.value; };
+    root.querySelectorAll("[data-fam]").forEach((c) => { c.onchange = () => { S.setup.family[c.dataset.fam] = c.checked; }; });
   }
 
   // ---------- actions ----------
@@ -374,23 +521,65 @@
     S.chats[id].push(msg);
     S.usedMin = Math.min(S.limitMin, S.usedMin + 1);
     render();
-    const pool = REPLIES[id];
+    const pool = REPLIES[id] || T.replyFriendNew;
     const reply = pool[S.seq++ % pool.length];
     setTimeout(() => {
+      if (!S.chats[id]) return;
       S.chats[id].push({ from: "them", text: reply });
       if (!(S.view && S.view.id === id)) S.unread[id] = (S.unread[id] || 0) + 1;
       render();
     }, 1100);
   }
 
+  function finishSetup() {
+    S.setup.done = true;
+    addFriend("mama");
+    ["papa", "baba"].forEach((id) => { if (S.setup.family[id]) addFriend(id); });
+    S.requests = [
+      { id: "rh", kind: "friend", name: N.haruto, emoji: "🧒", color: "#e3f7ec", via: T.harutoVia, key: "haruto" },
+      { id: "rc", kind: "group", name: N.class3, emoji: "🏫", color: "#efe8ff", via: T.classVia, key: "class3" },
+    ];
+    S.parentTab = "requests";
+    toast(T.setupDone);
+  }
+
+  function sendMean() {
+    addFriend("haruto");
+    S.chats.haruto.push({ from: "them", text: T.meanMsg, mean: true });
+    S.unread.haruto = (S.unread.haruto || 0) + 1;
+  }
+
+  // Tour: each step puts the demo in the right place; the visitor does the action.
+  function applyTour(i) {
+    tourStep = i;
+    const ensureReady = () => {
+      if (!S.setup.done) { S.setup.family = { papa: true, baba: true }; finishSetup(); }
+    };
+    switch (i) {
+      case 0: S = setupState(); break;
+      case 1: ensureReady(); S.mode = "parent"; S.pview = null; S.parentTab = "requests"; break;
+      case 2: ensureReady(); S.requests.filter((r) => r.key).forEach((r) => addFriend(r.key)); S.requests = S.requests.filter((r) => !r.key);
+              S.mode = "kid"; S.view = null; S.kidTab = "talk"; break;
+      case 3: ensureReady(); addFriend("class3"); S.mode = "parent"; S.pview = null; S.parentTab = "watch"; break;
+      case 4: ensureReady(); if (!(S.chats.haruto || []).some((m) => m.mean)) sendMean(); S.night = false; openChat("haruto"); return;
+      case 5: ensureReady(); if (!S.reports.length) { if (!(S.chats.haruto || []).some((m) => m.mean)) sendMean(); S.reports.push({ id: "haruto", preview: T.meanMsg, seen: false }); }
+              S.mode = "parent"; S.pview = null; S.parentTab = "watch"; break;
+      case 6: ensureReady(); S.mode = "kid"; S.view = null; S.night = true; break;
+      case 7: ensureReady(); S.night = false; S.mode = "parent"; S.pview = null; S.parentTab = "grad"; break;
+    }
+    render();
+  }
+
   root.addEventListener("click", (e) => {
-    const t = e.target.closest("button");
+    const t = e.target.closest("button, [data-mine]");
     if (!t) return;
     const d = t.dataset;
-    if (d.mode) { S.mode = d.mode; S.view = null; render(); return; }
+    if (d.mine !== undefined) { toast(T.noDelete); return; }
+    if (d.mode) { S.mode = d.mode; S.view = null; S.pview = null; render(); return; }
     if (d.kidtab) { S.kidTab = d.kidtab; render(); return; }
-    if (d.ptab) { S.parentTab = d.ptab; render(); return; }
+    if (d.ptab) { S.parentTab = d.ptab; if (d.ptab === "watch") S.reports.forEach((r) => { r.seen = true; }); render(); return; }
     if (d.open) { openChat(d.open); return; }
+    if (d.pview) { S.pview = d.pview; S.reports.forEach((r) => { if (r.id === d.pview) r.seen = true; }); render(); return; }
     if (d.go === "add") { S.view = { type: "add" }; render(); return; }
     if (d.stamp) { S.showStamps = false; send({ from: "me", stamp: d.stamp }); return; }
     if (d.approve || d.deny) {
@@ -399,12 +588,14 @@
       S.requests = S.requests.filter((x) => x.id !== id);
       S.pendingMine = S.pendingMine.filter((x) => x.id !== id);
       if (d.approve) {
-        const key = "p_" + id;
-        PEOPLE[key] = { name: r.name, emoji: r.emoji, color: r.color, kind: r.kind === "group" ? "group" : "classmate", regular: false, members: 8 };
-        REPLIES[key] = r.kind === "group" ? T.replyGroupNew : T.replyFriendNew;
-        S.friends.push(key);
-        S.chats[key] = [{ from: "sys", text: T.approvedSys }, { from: "them", text: r.kind === "group" ? T.welcomeGroup : T.welcomeFriend }];
-        S.unread[key] = 1;
+        let key = r.key;
+        if (!key) {
+          key = "p_" + id;
+          PEOPLE[key] = { name: r.name, emoji: r.emoji, color: r.color, kind: r.kind === "group" ? "group" : "classmate", regular: false, members: 8 };
+          REPLIES[key] = r.kind === "group" ? T.replyGroupNew : T.replyFriendNew;
+          S.chats[key] = [{ from: "sys", text: T.approvedSys }, { from: "them", text: r.kind === "group" ? T.welcomeGroup : T.welcomeFriend }];
+        }
+        addFriend(key);
         S.log.push(T.approved(r.name)); toast(T.approved(r.name));
       } else {
         S.log.push(T.denied(r.name)); toast(T.denied(r.name));
@@ -412,7 +603,11 @@
       render(); return;
     }
     switch (d.act) {
-      case "back": S.view = null; render(); break;
+      case "back":
+        if (S.mode === "parent" && !S.setup.done) { S.setup.step = Math.max(0, S.setup.step - 1); }
+        else if (S.mode === "parent") { S.pview = null; }
+        else { S.view = null; }
+        render(); break;
       case "stamps": S.showStamps = !S.showStamps; render(); break;
       case "request": {
         const inp = root.querySelector("#addName");
@@ -423,12 +618,24 @@
         toast(T.requested);
         break;
       }
-      case "report": toast(T.reported); break;
+      case "report": {
+        const id = S.view.id; const msgs = (S.chats[id] || []).filter((m) => m.from === "them" && m.text);
+        S.reports.push({ id, preview: msgs.length ? msgs[msgs.length - 1].text : "", seen: false });
+        toast(T.reportConfirm); break;
+      }
+      case "setupnext": if (S.setup.step === 1 && !S.setup.name.trim()) S.setup.name = N.child; S.setup.step++; render(); break;
+      case "link": S.setup.linked = true; render(); toast(T.linked); break;
+      case "setupdone": finishSetup(); render(); break;
       case "grad": S.graduated = true; render(); break;
       case "ungrad": S.graduated = false; render(); break;
       case "night": S.night = !S.night; S.mode = "kid"; S.view = null; render(); break;
       case "spend": S.usedMin = S.limitMin; S.mode = "kid"; S.view = null; render(); break;
-      case "reset": S = freshState(); render(); toast(T.resetDone); break;
+      case "reset": tourStep = -1; S = readyState(); render(); toast(T.resetDone); break;
+      case "setupflow": tourStep = -1; S = setupState(); render(); break;
+      case "tour": applyTour(0); break;
+      case "tournext": if (tourStep < T.tour.length - 1) applyTour(tourStep + 1); break;
+      case "tourprev": if (tourStep > 0) applyTour(tourStep - 1); break;
+      case "tourend": tourStep = -1; renderTour(); break;
     }
   });
 
@@ -441,9 +648,9 @@
     send({ from: "me", text });
   });
 
-  // ?embed=1 hides the outer captions when shown inside the guide page
+  // ?embed=1 hides the outer captions when shown inside the guide page; #tour starts the tour.
   if (/[?&]embed=1/.test(location.search)) document.body.classList.add("embed");
-  if ((location.hash || "") === "#parent") S.mode = "parent";
   renderChrome();
-  render();
+  if ((location.hash || "") === "#parent") S.mode = "parent";
+  if ((location.hash || "") === "#tour") applyTour(0); else render();
 })();
