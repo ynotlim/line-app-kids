@@ -156,3 +156,9 @@ body.embed .demo-nav { display: none; }
 .check-row input { width: 20px; height: 20px; accent-color: var(--green); }
 body.embed .tour { display: none; }
 body.embed [data-act="tour"], body.embed [data-act="setupflow"] { display: none; }
+
+.share-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; max-width: 360px; margin-top: 4px; }
+.share-row span { font-size: 12px; font-weight: 700; color: var(--muted); }
+.share-row a, .share-row button { font: inherit; font-size: 12px; font-weight: 700; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.share-row .share-line { border-color: var(--green); color: var(--green-dark); }
+body.embed .share-row { display: none; }
