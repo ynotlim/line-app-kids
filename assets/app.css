@@ -127,3 +127,9 @@ button { font: inherit; cursor: pointer; }
 body.embed .concept-tag, body.embed .sim-label { display: none; }
 body.embed .stage { padding-top: 8px; }
 html:has(body.embed), body.embed { background: transparent; }
+.lang-link { font-size: 12px; color: var(--green-dark); text-decoration: none; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 3px 12px; }
+body.embed .lang-link { display: none; }
+.demo-nav { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.home-link { font-size: 13px; font-weight: 700; color: #fff; background: var(--green-dark); text-decoration: none; border-radius: 999px; padding: 5px 14px; }
+.home-link:focus-visible, .lang-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+body.embed .demo-nav { display: none; }

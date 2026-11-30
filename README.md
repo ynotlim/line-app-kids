@@ -8,8 +8,9 @@ A clickable concept mockup and "how to use" guide for **LINEキッズ（仮称�
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Public guide page (Japanese), written as a how-to guide, with the mockup embedded |
-| `app/` | Interactive phone mockup: child view and parent view |
+| `index.html` | Public campaign and guide page (Japanese, default): why the app is needed, the five asks, how it would work, sign and share buttons |
+| `en/index.html` | The same page in English |
+| `app/` | Interactive phone mockup: child view and parent view. Add `?lang=en` for English |
 | `assets/` | Styles and the mockup's script (plain HTML/CSS/JS, no build step) |
 
 The mockup shows the petition's five asks:
@@ -34,6 +35,6 @@ Then open http://localhost:8000.
 
 Settings → Pages → Build and deployment → Source: **Deploy from a branch**, then pick the branch and `/ (root)`.
 
-## Add the petition link
+## Petition link
 
-After the Change.org petition is live, set `PETITION_URL` near the bottom of `index.html`.
+The petition is https://c.org/KrKYPyfkxR. It appears in the sign buttons and in `SHARE.url` on both `index.html` and `en/index.html`.
